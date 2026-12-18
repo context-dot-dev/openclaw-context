@@ -1,9 +1,9 @@
 # OpenClaw Context.dev Plugin
 
-Context.dev web search and scraping for OpenClaw, with OAuth access to the
-complete public Context.dev MCP catalog.
+Use Context.dev for native OpenClaw search and page reads. Connect the hosted
+MCP server separately for structured extraction and site research.
 
-Install from OpenClaw:
+## Native plugin
 
 ```bash
 openclaw plugins install clawhub:@contextdev/openclaw-context
@@ -14,12 +14,14 @@ Set `CONTEXT_API_KEY` to use Context.dev as OpenClaw's native `web_search` and
 `web_fetch` provider or call the dedicated `context_search` and
 `context_scrape` tools.
 
-Add and connect the Context.dev MCP server through OAuth to expose the complete
-public tool catalog:
+## Optional MCP connection
+
+For all eight read-only tools, add the extended profile and sign in with OAuth.
+You can use this connection independently of the native provider.
 
 ```bash
 openclaw mcp add context \
-  --url https://mcp.context.dev/mcp \
+  --url "https://mcp.context.dev/mcp?profile=full&auth=required" \
   --transport streamable-http \
   --auth oauth \
   --parallel \
@@ -29,11 +31,27 @@ openclaw mcp add context \
 openclaw mcp login context
 ```
 
-The MCP connection includes search, scraping, crawling, structured extraction,
-document parsing, brand intelligence, monitors, screenshots, and batch jobs.
+Run `openclaw mcp probe context` to inspect the tools after sign-in.
 
-Run `openclaw mcp probe context` to verify the connection and list the available
-tools.
+| Tools | Use them for |
+| --- | --- |
+| `search` and `scrape` | Find sources, read pages, take screenshots and extract JSON |
+| `enrich` and `usage` | Look up a supplied work email or check account credits |
+| `map` and `crawl` | Discover URLs and follow links within a site |
+| `answer` and `brand` | Research a question or retrieve brand assets for a domain |
+
+For a smaller setup, use `https://mcp.context.dev/mcp`. Direct connections can
+search and read pages before sign-in. Signing in adds `enrich`, `usage`, extra
+search indexes and more page formats. Check `usage` for free to verify OAuth.
+
+If you see `MCP_UPGRADE_REQUIRED`, refresh the tool list or reconnect, check
+[saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection)
+and start a new session. The native `context_search` and `context_scrape` names
+stay the same.
+
+The [companion skill](skills/context-dev/SKILL.md) is installed separately
+with `openclaw skills install @contextdev/context-dev`. Use the API or dashboard
+for monitors and batch jobs.
 
 See <https://docs.context.dev> for Context.dev API documentation and
 <https://www.context.dev/term> for terms of use.
