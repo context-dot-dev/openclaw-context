@@ -13,7 +13,7 @@ When Context.dev is the configured provider, use `web_search` for source discove
 
 ## Hosted MCP tools
 
-Use `openclaw mcp probe context` to check the connected tools. The hosted endpoint is `https://mcp.context.dev/mcp`. Direct clients start with web search and Markdown or HTML reads. Sign in with `openclaw mcp login context` and refresh for account features. The [extended setup](https://docs.context.dev/integrations/openclaw) uses `https://mcp.context.dev/mcp?profile=full&auth=required`.
+Use `openclaw mcp probe context` to check the connected tools. The hosted endpoint is `https://mcp.context.dev/mcp`. Direct clients start with web search and Markdown or HTML reads. Sign in with `openclaw mcp login context` and refresh for account features. The [extended setup](https://docs.context.dev/integrations/openclaw) uses `https://mcp.context.dev/mcp?profile=full&read_only=true&auth=required`.
 
 | Request | MCP call |
 | --- | --- |
@@ -28,7 +28,7 @@ Use `openclaw mcp probe context` to check the connected tools. The hosted endpoi
 | Inspect asynchronous jobs or recurring checks | Full profile. Use `batch` for list, get and results. Use `monitor` for configuration, runs, changes, credits or capacity. |
 | Make approved changes | Full profile with write access. Use `manage_batch` to submit, cancel or delete. Use `manage_monitor` to create, update, run, delete or rotate the webhook secret. |
 
-Confirm the target, cost and schedule with the user before changing work. Keep each `idempotency_key` with its exact submission. On `OUTCOME_UNKNOWN` check the current state. Never automatically repeat a change. See [examples](https://docs.context.dev/install-mcp#batches-and-monitors).
+The documented setup blocks job changes. Never remove `read_only=true` for the user. Only use management tools when the user has explicitly enabled them. Confirm the target, cost and schedule with the user before changing work. Keep each `idempotency_key` with its exact submission. On `OUTCOME_UNKNOWN` check the current state. Never automatically repeat a change. See [examples](https://docs.context.dev/install-mcp#batches-and-monitors).
 
 On `MCP_UPGRADE_REQUIRED`, stop the old call. Refresh tools or reconnect, update [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection) and start a fresh session. Check `partial` and `errors` before retrying incomplete pages. Preserve request IDs for support.
 

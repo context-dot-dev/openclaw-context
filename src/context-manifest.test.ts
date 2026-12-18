@@ -23,9 +23,10 @@ describe("Context.dev plugin manifest", () => {
     expect(manifest.name).toBe("Context.dev");
     expect(manifest).not.toHaveProperty("mcpServers");
     expect(readme).toContain("openclaw mcp add context");
-    const extended = "https://mcp.context.dev/mcp?profile=full&auth=required";
+    const extended = "https://mcp.context.dev/mcp?profile=full&read_only=true&auth=required";
     expect(readme).toContain(`--url "${extended}"`);
     expect(readme).toContain("openclaw mcp login context");
+    expect(readme).toContain("https://mcp.context.dev/mcp?profile=full&auth=required");
     const skill = fs.readFileSync(path.join(extensionRoot, "skills/context-dev/SKILL.md"), "utf8");
     for (const text of [readme, skill]) {
       expect(text).toContain(extended);

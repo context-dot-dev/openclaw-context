@@ -16,12 +16,12 @@ Set `CONTEXT_API_KEY` to use Context.dev as OpenClaw's native `web_search` and
 
 ## Optional MCP connection
 
-For ten read tools, add the full profile and sign in with OAuth. Grant `api.write` as well to enable the two management tools.
+For ten tools that can inspect jobs, add the read-only full profile and sign in with OAuth.
 You can use this connection independently of the native provider.
 
 ```bash
 openclaw mcp add context \
-  --url "https://mcp.context.dev/mcp?profile=full&auth=required" \
+  --url "https://mcp.context.dev/mcp?profile=full&read_only=true&auth=required" \
   --transport streamable-http \
   --auth oauth \
   --parallel \
@@ -40,7 +40,11 @@ Run `openclaw mcp probe context` to inspect the tools after sign-in.
 | `map` and `crawl` | Discover URLs and follow links within a site |
 | `answer` and `brand` | Research a question or retrieve brand assets for a domain |
 | `batch` and `monitor` | Inspect asynchronous jobs, recurring checks and history |
-| `manage_batch` and `manage_monitor` | Change jobs after reviewing the target, cost and schedule |
+
+The setup above blocks changes even with a broad credential. To allow changes,
+use `https://mcp.context.dev/mcp?profile=full&auth=required` in the command instead
+and grant both `api.read` and `api.write`. Keep per-call approval on for
+`manage_batch` and `manage_monitor`. Review the target, cost and schedule.
 
 For a smaller setup, use `https://mcp.context.dev/mcp`. Direct connections can
 search and read pages before sign-in. Signing in adds `enrich`, `usage`, extra
