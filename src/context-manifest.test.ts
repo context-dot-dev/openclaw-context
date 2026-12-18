@@ -30,7 +30,7 @@ describe("Context.dev plugin manifest", () => {
     for (const text of [readme, skill]) {
       expect(text).toContain(extended);
       expect(text).toContain("MCP_UPGRADE_REQUIRED");
-      for (const tool of ["context_search", "context_scrape", "search", "scrape", "enrich", "usage", "map", "crawl", "answer", "brand"]) {
+      for (const tool of ["context_search", "context_scrape", "search", "scrape", "enrich", "usage", "map", "crawl", "answer", "brand", "batch", "monitor", "manage_batch", "manage_monitor"]) {
         expect(text).toContain(`\`${tool}\``);
       }
     }

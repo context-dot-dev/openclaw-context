@@ -25,12 +25,16 @@ Use `openclaw mcp probe context` to check the connected tools. The hosted endpoi
 | Check credits and refill | `usage` with `{}`. The call costs no credits. |
 | Explore a site | Extended profile. `map` takes a domain for URL discovery. `crawl` takes a URL and a small page limit. |
 | Research a question or look up a company brand | Extended profile. Use `answer` with `task` or `brand` with a bare `domain`. |
+| Inspect asynchronous jobs or recurring checks | Full profile. Use `batch` for list, get and results. Use `monitor` for configuration, runs, changes, credits or capacity. |
+| Make approved changes | Full profile with write access. Use `manage_batch` to submit, cancel or delete. Use `manage_monitor` to create, update, run, delete or rotate the webhook secret. |
+
+Confirm the target, cost and schedule with the user before changing work. Keep each `idempotency_key` with its exact submission. On `OUTCOME_UNKNOWN` check the current state. Never automatically repeat a change. See [examples](https://docs.context.dev/install-mcp#batches-and-monitors).
 
 On `MCP_UPGRADE_REQUIRED`, stop the old call. Refresh tools or reconnect, update [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection) and start a fresh session. Check `partial` and `errors` before retrying incomplete pages. Preserve request IDs for support.
 
 ## Work through REST or an SDK
 
-For recurring monitoring or asynchronous batch jobs, use the dashboard or the [API](https://docs.context.dev/). These operations are outside the hosted MCP tools. Confirm the user's intent before submitting work or changing account state. Keep application credentials server-side.
+When building an application, keep credentials server-side and confirm the user’s intent before submitting work or changing account state.
 
 Read [the API reference](https://docs.context.dev/skill.md) before choosing an endpoint or request shape. MCP and the API use different arguments.
 

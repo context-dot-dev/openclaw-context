@@ -16,7 +16,7 @@ Set `CONTEXT_API_KEY` to use Context.dev as OpenClaw's native `web_search` and
 
 ## Optional MCP connection
 
-For all eight read-only tools, add the extended profile and sign in with OAuth.
+For ten read tools, add the full profile and sign in with OAuth. Grant `api.write` as well to enable the two management tools.
 You can use this connection independently of the native provider.
 
 ```bash
@@ -39,6 +39,8 @@ Run `openclaw mcp probe context` to inspect the tools after sign-in.
 | `enrich` and `usage` | Look up a supplied work email or check account credits |
 | `map` and `crawl` | Discover URLs and follow links within a site |
 | `answer` and `brand` | Research a question or retrieve brand assets for a domain |
+| `batch` and `monitor` | Inspect asynchronous jobs, recurring checks and history |
+| `manage_batch` and `manage_monitor` | Change jobs after reviewing the target, cost and schedule |
 
 For a smaller setup, use `https://mcp.context.dev/mcp`. Direct connections can
 search and read pages before sign-in. Signing in adds `enrich`, `usage`, extra
@@ -50,8 +52,7 @@ and start a new session. The native `context_search` and `context_scrape` names
 stay the same.
 
 The [companion skill](skills/context-dev/SKILL.md) is installed separately
-with `openclaw skills install @contextdev/context-dev`. Use the API or dashboard
-for monitors and batch jobs.
+with `openclaw skills install @contextdev/context-dev`. See the [job examples](https://docs.context.dev/install-mcp#batches-and-monitors) for actions and recovery.
 
 See <https://docs.context.dev> for Context.dev API documentation and
 <https://www.context.dev/term> for terms of use.
