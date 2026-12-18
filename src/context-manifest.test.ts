@@ -23,8 +23,18 @@ describe("Context.dev plugin manifest", () => {
     expect(manifest.name).toBe("Context.dev");
     expect(manifest).not.toHaveProperty("mcpServers");
     expect(readme).toContain("openclaw mcp add context");
-    expect(readme).toContain("https://mcp.context.dev/mcp");
+    const extended = "https://mcp.context.dev/mcp?profile=full&read_only=true&auth=required";
+    expect(readme).toContain(`--url "${extended}"`);
     expect(readme).toContain("openclaw mcp login context");
+    expect(readme).toContain("https://mcp.context.dev/mcp?profile=full&auth=required");
+    const skill = fs.readFileSync(path.join(extensionRoot, "skills/context-dev/SKILL.md"), "utf8");
+    for (const text of [readme, skill]) {
+      expect(text).toContain(extended);
+      expect(text).toContain("MCP_UPGRADE_REQUIRED");
+      for (const tool of ["context_search", "context_scrape", "search", "scrape", "enrich", "usage", "map", "crawl", "answer", "brand", "batch", "monitor", "manage_batch", "manage_monitor", "logs", "webhooks", "feedback", "retry_webhook", "interact"]) {
+        expect(text).toContain(`\`${tool}\``);
+      }
+    }
   });
 
   it("publishes compiled output compatible with the released plugin API", () => {

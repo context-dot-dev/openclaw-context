@@ -8,7 +8,7 @@ export default definePluginEntry({
   id: "context",
   name: "Context.dev Plugin",
   description:
-    "Context.dev web search, scraping, extraction, parsing, brand intelligence, monitors, and batches for OpenClaw",
+    "Use Context.dev for native web search and page reads in OpenClaw",
   register(api) {
     api.registerWebSearchProvider(createContextWebSearchProvider());
     api.registerWebFetchProvider(createContextWebFetchProvider());
