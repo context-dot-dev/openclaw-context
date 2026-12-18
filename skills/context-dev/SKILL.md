@@ -21,14 +21,16 @@ Use `openclaw mcp probe context` to check the connected tools. The hosted endpoi
 | Read known pages | `scrape` with `url` or up to five `urls`. Use `focus` for a passage. |
 | Search news, papers, people or companies | After sign-in set `index` on `search` to `news`, `scholar`, `people` or `companies`. |
 | Extract fields or take a screenshot | After sign-in pass an object `schema` to `scrape` for JSON or `"formats":["markdown","screenshot"]` for one rendered page. |
-| Look up a supplied work email on request | `enrich` with `email` |
+| Match one professional profile on request | `enrich` with a supplied work email, profile URLs or name plus employer, location or education |
 | Check credits and refill | `usage` with `{}`. The call costs no credits. |
-| Explore a site | Extended profile. `map` takes a domain for URL discovery. `crawl` takes a URL and a small page limit. |
-| Research a question or look up a company brand | Extended profile. Use `answer` with `task` or `brand` with a bare `domain`. |
+| Explore a site | After sign-in, `map` takes a domain for URL discovery. In the full profile, `crawl` takes a URL and a small page limit. |
+| Research a question or look up a company brand | Use `answer` with `task` after sign-in. In the full profile, `brand` takes a domain or another company identifier. |
 | Inspect asynchronous jobs or recurring checks | Full profile. Use `batch` for list, get and results. Use `monitor` for configuration, runs, changes, credits or capacity. |
+| Diagnose a request or a delivery | Full profile. Use `logs` for status and timing, `webhooks` for deliveries and attempts. |
+| Submit a report, retry a delivery or interact with a website | Require approval and write access for `feedback`, `retry_webhook` and `interact`. Remove private content from reports. Preserve the affected request ID and the receipt. |
 | Make approved changes | Full profile with write access. Use `manage_batch` to submit, cancel or delete. Use `manage_monitor` to create, update, run, delete or rotate the webhook secret. |
 
-The documented setup blocks job changes. Never remove `read_only=true` for the user. Only use management tools when the user has explicitly enabled them. Confirm the target, cost and schedule with the user before changing work. Keep each `idempotency_key` with its exact submission. On `OUTCOME_UNKNOWN` check the current state. Never automatically repeat a change. See [examples](https://docs.context.dev/install-mcp#batches-and-monitors).
+The documented setup blocks writes. Never remove `read_only=true` for the user. Only use management tools when the user has explicitly enabled them. Confirm the target, cost and schedule with the user before changing work. Keep each `idempotency_key` with its exact submission. On `OUTCOME_UNKNOWN` check the current state. Never automatically repeat a change. See [examples](https://docs.context.dev/install-mcp#batches-and-monitors).
 
 On `MCP_UPGRADE_REQUIRED`, stop the old call. Refresh tools or reconnect, update [saved filters](https://docs.context.dev/install-mcp#upgrade-an-existing-connection) and start a fresh session. Check `partial` and `errors` before retrying incomplete pages. Preserve request IDs for support.
 
