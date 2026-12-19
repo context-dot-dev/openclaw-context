@@ -1,4 +1,4 @@
-# OpenClaw Context.dev Plugin
+# [![Context.dev OpenClaw Plugin](https://raw.githubusercontent.com/context-dot-dev/openclaw-context/main/docs/assets/context-dev-openclaw.png)](https://www.context.dev/)
 
 Use Context.dev for native OpenClaw search and page reads. Connect the hosted
 MCP server separately for structured extraction and site research.
