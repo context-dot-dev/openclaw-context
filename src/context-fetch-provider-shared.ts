@@ -28,7 +28,6 @@ export const CONTEXT_WEB_FETCH_PROVIDER_SHARED = {
   placeholder: "brand_...",
   signupUrl: "https://www.context.dev/",
   docsUrl: "https://docs.openclaw.ai/tools/context",
-  autoDetectOrder: 60,
   credentialPath: "plugins.entries.context.config.webFetch.apiKey",
   inactiveSecretPaths: ["plugins.entries.context.config.webFetch.apiKey"],
   getCredentialValue: (fetchConfig) => {

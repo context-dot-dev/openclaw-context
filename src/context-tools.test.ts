@@ -56,7 +56,6 @@ describe("Context.dev providers", () => {
       hint: contract.hint,
       envVars: contract.envVars,
       docsUrl: contract.docsUrl,
-      autoDetectOrder: contract.autoDetectOrder,
       credentialPath: contract.credentialPath,
     }).toEqual({
       id: runtime.id,
@@ -64,7 +63,6 @@ describe("Context.dev providers", () => {
       hint: runtime.hint,
       envVars: runtime.envVars,
       docsUrl: runtime.docsUrl,
-      autoDetectOrder: runtime.autoDetectOrder,
       credentialPath: runtime.credentialPath,
     });
     expect(contract.createTool({ config: {}, fetchConfig: {} })).toBeNull();
